@@ -101,7 +101,6 @@ let
             syscall3(__NR_exit,50,0,0);
         }
     '';
-    # As of 08/19/2021, madness does not build with the GCC 10 toolchain.
     madness_loader = runCommand "madness_stage1_loader" {} ''
         ${gcc}/bin/gcc -fPIC -pie -fno-stack-protector -O2 -nostdlib -nostartfiles -ffreestanding ${stage1_loader_src} -o $out
     '';
