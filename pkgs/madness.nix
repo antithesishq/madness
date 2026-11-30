@@ -81,10 +81,11 @@ let
                 return;
             }
 
-            char const* new_argv[256] = { "${stage2_loader}" };
+            char const* new_argv[256];
+            new_argv[0] = "${stage2_loader}";
             for(int i=0; i<argc; i++)
                 new_argv[i+1] = argv[i];
-            new_argv[argc+2] = 0;
+            new_argv[argc+1] = 0;
 
             for(char**e = envp; *e; ++e)
                 if (startswith(e[0], "LD_PRELOAD=")) {
