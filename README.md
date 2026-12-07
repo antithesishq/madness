@@ -10,10 +10,23 @@ Madness solves this problem for you. If you install Madness on your NixOS comput
 
 # How Do I Use This?
 
-First add the following to your list of module imports:
+First add Madness to your NixOS configuration.
 
+With flakes (recommended, works in pure evaluation mode), add Madness to your `flake.nix` inputs and import `madness.nixosModules.madness`:
+
+```nix
+inputs.madness.url = "github:antithesishq/madness";
+# In your nixosSystem modules list:
+madness.nixosModules.madness
 ```
-"${builtins.fetchGit { url = "https://github.com/antithesishq/madness.git"; }}/modules"
+
+If you prefer `builtins.fetchGit`, pin `rev` to a specific commit so pure evaluation succeeds:
+
+```nix
+"${builtins.fetchGit {
+  url = "https://github.com/antithesishq/madness.git";
+  rev = "<commit-sha>";
+}}/modules"
 ```
 
 The module can then be turned on by setting `madness.enable = true;` in your NixOS configuration.
